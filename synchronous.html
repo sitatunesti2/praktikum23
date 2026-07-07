@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Demo Synchronous JavaScript</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 15px;
+        font-weight: bold;
+        color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Demo Proses Synchronous (Blocking)</h2>
+    <p>
+      Cobalah ketik sesuatu di kolom input ini
+      <strong>saat proses perhitungan berjalan</strong>:
+    </p>
+    <input
+      type="text"
+      placeholder="Ketik sesuatu di sini untuk tes freeze ... "
+    />
+    <br /><br />
+
+    <button id="btnMulai">Mulai Hitung</button>
+    <div id="status">Status: Siap.</div>
+
+    <script>
+      document
+        .getElementById("btnMulai")
+        .addEventListener("click", () => {
+          const statusDiv = document.getElementById("status");
+          statusDiv.innerText =
+            "Status: Sedang menghitung ... (Web akan freeze)";
+          console.log("1. Perhitungan dimulai secara synchronous ... ");
+
+          const waktuAwal = Date.now();
+          while (Date.now() - waktuAwal < 4000) {}
+
+          console.log("2. Perhitungan selesai!");
+          statusDiv.innerText = "Status: Perhitungan Selesai!";
+        });
+    </script>
+  </body>
+</html>
